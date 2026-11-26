@@ -38,6 +38,13 @@ Variables: `WSL_GENTOO_DISTRIBUTION` (the WSL name, `Liminal-Gentoo` unless said
 Its distribution is Liminal's own, installed beside the user's distributions and never taking one of them: the plugin
 is valid only with it installed, and the platform disables it until then.
 
+## What it needs of a machine
+
+Since 0.10.1 it says so in `NEEDS` (liminal-libs 1.103.0's `needs`): the WSL base's rows (Windows, its build, the
+processor's virtualization; the internet and a desktop as parts), then an x86-64 processor, required, and 20 GiB free for its install, a part,
+the same two its install check reads. A platform that judges needs leaves it out of its list where Windows is not
+the system, and says what is not met where it is.
+
 ## From the command line
 
 ```

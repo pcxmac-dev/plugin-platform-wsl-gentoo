@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.10.1 (2026-11-26)
+
+What it needs of a machine, said for the platform (Monday list item 19, part two; the user, 2026-11-18: a plugin whose
+needs this machine cannot meet is not shown in the list on the left). `NEEDS` (liminal-libs 1.103.0's `needs`, read by
+name and never called): the WslDistribution base's rows (Windows, build 19041 or later, the processor's virtualization
+extensions, SLAT and the firmware's switch, each required; the internet and a desktop as parts), then its own two: an
+x86-64 processor, required ("the amd64 stage3 it imports"), and 20 GiB free for its install, a part ("emerge compiles
+Docker"), held by its test to the `architectures` and `space_gb` its install check reads. Windows on Arm then leaves it
+out of the list, where its check said "built for AMD64, x86_64" only once asked. A platform that judges needs leaves it
+out of its list on a Linux, a WSL distribution among them, and shades it on Connections' Plugins tab; with
+virtualization off in the firmware it is red, since the firmware's switch turns it on. The base's rows are read through
+`getattr` alone, so an older library loads it as before (its own two rows alone), and the floor stays at liminal-libs
+1.96.0. Nothing else changes.
+
+- Tests: `tests/test_needs.py`: the getattr idiom by ast, its own rows after the base's, the two held to what its
+  install check reads (M4), the library's own check of them, and their judgement against the library's recorded
+  machines.
+
 ## 0.10.0 (2026-11-25)
 
 Holds and WSL's one network, on liminal-libs 1.96.0's WslDistribution (service-containers-networking-2026-11-23.md

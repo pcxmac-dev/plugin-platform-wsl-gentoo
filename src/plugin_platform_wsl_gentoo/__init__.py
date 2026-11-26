@@ -37,7 +37,7 @@ from liminal_libs.machines.wsl import WslDistribution, WslError
 
 from .apis import APIS, facts
 
-__version__ = "0.10.0"
+__version__ = "0.10.1"
 
 # The setup's steps: the library's, with two of Gentoo's own around its conf step (the restart into systemd). Why (the
 # user, 2026-11-08: "gentoo WSL error - wget: unable to resolve host address 'distfiles.gentoo.org'"): the stage3 ships
@@ -251,6 +251,13 @@ class WslGentooPlugin(WslDistribution):
     family = "emerge"
     space_gb = 20.0  # emerge compiles Docker: room for the sources and the builds
     architectures = ("AMD64", "x86_64")  # the amd64 stage3 it imports
+    # What it needs of a machine (0.10.1; liminal_libs.needs, 1.103.0, read by name and never called): the WSL
+    # base's rows (Windows, its build, the three virtualization rows; the internet and a desktop as parts), then its
+    # own, held to `architectures` and `space_gb` by its test. The base's are read through getattr alone, so a library
+    # before 1.103.0 loads it as before.
+    NEEDS = (*getattr(WslDistribution, "NEEDS", ()),
+             ("architecture", "x86-64", "required", "the amd64 stage3 it imports"),
+             ("disk", ">= 20 GiB", "part", "its install: emerge compiles Docker, room for the sources and the builds"))
     install_name = ""
     STEPS = STEPS  # the library's, with `systemd` before its conf step and `dns` after it
     DISTRIBUTION_VAR = "WSL_GENTOO_DISTRIBUTION"
