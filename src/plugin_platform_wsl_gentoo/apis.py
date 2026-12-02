@@ -19,6 +19,7 @@ WIKI = "https://wiki.gentoo.org/wiki/"
 AUTOBUILDS = "https://distfiles.gentoo.org/releases/amd64/autobuilds/"
 MAN7 = "https://man7.org/linux/man-pages/"
 KEEP_RUNNING = "wsl -d <distribution> --exec sh -c 'while :; do sleep 3600; done'"
+PROCESSES = "Get-CimInstance Win32_Process -Filter \"Name='wsl.exe'\""  # liminal-libs 1.112.3, one PowerShell
 
 WSL = Api(
     name="WSL (wsl.exe)",
@@ -118,7 +119,11 @@ WSL = Api(
         Call("wsl -d <distribution> --exec <command>", "any command inside, as the default user", "Running commands inside",
              used="the run hook: a command the platform asks for"),
         Call(KEEP_RUNNING, "a windowless session holding a distribution up", "Running commands inside",
-             used="Start: the install keeps running until Stop"),
+             used="Start: the install keeps running until Stop, or until the platform stops"),
+        Call(PROCESSES, "the wsl.exe sessions running, each with its parent and its command line (PowerShell)",
+             "Running commands inside",
+             used=("once, as the plugin is first read: the sessions an earlier platform left holding an install up, "
+                   "taken over (Stop and the platform's stop end them)")),
         Call("wsl -d <distribution> --cd ~ --exec sh -c <login shell>", "a login shell in the home folder",
              "Running commands inside", used="Terminal: a login shell in the platform's terminal panel",
              docs=LEARN + "basic-commands#start-wsl-in-user-home-directory"),

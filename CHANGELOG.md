@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.10.2 (2026-12-01)
+
+Its API card follows liminal-libs 1.112.3 (Monday list item 11), which this release needs: the WSL base now ends a
+started install's session when the platform stops too, and a new platform takes over the sessions an earlier one left
+holding an install up, which it finds in Windows' process table.
+
+- The WSL card's session that holds an install up: "Start: the install keeps running until Stop, or until the platform
+  stops", as Start now says.
+- A call added to the card: `Get-CimInstance Win32_Process -Filter "Name='wsl.exe'"` (one windowless PowerShell, made
+  by the library): the wsl.exe sessions running, each with its parent and its command line, read once as the plugin
+  is first read.
+- Tests: tests/test_apis.py (the card names that read, made once; the session's words).
+
 ## 0.10.1 (2026-11-26)
 
 What it needs of a machine, said for the platform (Monday list item 19, part two; the user, 2026-11-18: a plugin whose

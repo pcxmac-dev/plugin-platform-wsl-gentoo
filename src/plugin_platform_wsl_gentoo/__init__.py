@@ -37,7 +37,7 @@ from liminal_libs.machines.wsl import WslDistribution, WslError
 
 from .apis import APIS, facts
 
-__version__ = "0.10.1"
+__version__ = "0.10.2"
 
 # The setup's steps: the library's, with two of Gentoo's own around its conf step (the restart into systemd). Why (the
 # user, 2026-11-08: "gentoo WSL error - wget: unable to resolve host address 'distfiles.gentoo.org'"): the stage3 ships

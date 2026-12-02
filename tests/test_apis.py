@@ -125,13 +125,18 @@ class Recording(Wsl):
     def __init__(self, pc: Pc):
         super().__init__(runner=pc, registry=pc.records, spawn=pc.spawn, rename=pc.rename)
         self.pc = pc
-        self.read_registry = self.set_registry = 0
+        self.read_registry = self.set_registry = self.read_processes = 0
         reader = self._registry
 
         def counted():
             self.read_registry += 1
             return reader()
         self._registry = counted
+
+        def processes():  # liminal-libs 1.112.3: Windows' process table, for the sessions an earlier platform left
+            self.read_processes += 1
+            return []
+        self._left = processes
 
     def run(self, name, *command, user=None, stdin=None, timeout=600.0, out=None):
         self.pc.stdin = stdin
@@ -207,11 +212,15 @@ def test_the_cards_are_sound_and_each_says_where_its_documentation_is():
 def test_the_wsl_card_names_every_command_the_plugin_sends_and_nothing_it_does_not(tmp_path, monkeypatch):
     p, pc, wsl, terminal, gentoo = drive(tmp_path, monkeypatch)
     sent = {call_of(a) for a in pc.calls} | {call_of(terminal)}
+    sent |= {cards.PROCESSES} if wsl.read_processes else set()  # made by the library, not sent to wsl.exe
     used = {c.name for c in cards.WSL.used}
     registry = {c.name for c in cards.WSL.used if "Lxss" in c.name}
     assert sent <= used, sorted(sent - used)
     assert used - registry <= sent, sorted(used - registry - sent)
     assert wsl.read_registry and wsl.set_registry == 1  # WSL's record read, and written once (the rename)
+    assert wsl.read_processes == 1  # Windows' process table read once, as the plugin was first read
+    keep = next(c for c in cards.WSL.calls if c.name == cards.KEEP_RUNNING)
+    assert keep.used.endswith("until Stop, or until the platform stops")  # as Start says (liminal-libs 1.112.3)
     assert "wsl --list --online" not in sent  # Gentoo is not on Microsoft's list: never asked
 
 
